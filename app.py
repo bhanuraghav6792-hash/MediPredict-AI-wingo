@@ -5,7 +5,12 @@ from io import BytesIO
 import pandas as pd
 import streamlit as st
 from PIL import Image
-import pytesseract
+try:
+    import pytesseract
+    OCR_AVAILABLE = True
+except ImportError:
+    pytesseract = None
+    OCR_AVAILABLE = False
 
 st.set_page_config(page_title="Tiranga History Analyzer", page_icon="ðŸ“Š", layout="wide")
 st.title("ðŸ“Š Game History Analyzer")
